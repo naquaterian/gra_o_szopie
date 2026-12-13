@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 public class CraftingSystem
 {
-    private readonly IInventory _inventory;
+    private readonly SimpleInventory _inventory;
 
-    public CraftingSystem(IInventory inventory)
+    public CraftingSystem(SimpleInventory inventory)
     {
         _inventory = inventory;
     }

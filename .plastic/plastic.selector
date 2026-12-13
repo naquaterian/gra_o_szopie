@@ -1,0 +1,4 @@
+repository "gra_o_szopie@naquaterian@cloud"
+  path "/"
+    br "/main"
+    co "/main"
