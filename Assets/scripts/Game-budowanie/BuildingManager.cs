@@ -46,7 +46,6 @@ public class BuildingManager : MonoBehaviour
         for (int i = 0; i < Mathf.Min(9, availableBuildings.Count); i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i)) selectedIndex = i;
-            Debug.Log(selectedIndex);
         }
 
         if (Input.GetMouseButtonDown(0))
