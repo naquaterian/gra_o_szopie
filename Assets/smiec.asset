@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: smiec
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: smiec
+  icon: {fileID: 0}
