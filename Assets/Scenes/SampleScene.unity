@@ -538,7 +538,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: -0.66
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -566,7 +566,11 @@ MonoBehaviour:
   maxStackSize: 99
   startingItems:
   - item: {fileID: 11400000, guid: e0aa806c73d255445ae922271bdc7fb9, type: 2}
-    amount: 1
+    amount: 100
+  - item: {fileID: 11400000, guid: 1b37afe1e4daa0a4384eb95141179257, type: 2}
+    amount: 100
+  - item: {fileID: 11400000, guid: 57a5e5b6ace36d24d9cbc4355a07c488, type: 2}
+    amount: 100
 --- !u!1 &451744809
 GameObject:
   m_ObjectHideFlags: 0
