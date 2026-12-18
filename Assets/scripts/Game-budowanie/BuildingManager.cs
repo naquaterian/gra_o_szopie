@@ -98,6 +98,7 @@ public class BuildingManager : MonoBehaviour
         }
     }
 
+    //wylicza pozycję gdzie postawi obieky
     private Vector3 BuildingCenterWorld(PlacedBuilding placed)
     {
         Vector2Int size = placed.Data.Size;
@@ -106,6 +107,7 @@ public class BuildingManager : MonoBehaviour
         return new Vector3(x, y, 0f);
     }
 
+    //wykrywa na którą komórkę wskazuje 
     private Vector2Int MouseToCell()
     {
         Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
