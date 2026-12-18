@@ -52,7 +52,6 @@ public class Movement : MonoBehaviour
     {
         Ray mouseray = cam.ScreenPointToRay(Input.mousePosition);
         RaycastHit2D hit = Physics2D.Raycast(mouseray.origin, mouseray.direction, 100f, buildingsLayer);
-        Debug.DrawRay(mouseray.origin, mouseray.direction * 100f, Color.red);
         
         if (hit && Input.GetMouseButtonDown(0))
         {

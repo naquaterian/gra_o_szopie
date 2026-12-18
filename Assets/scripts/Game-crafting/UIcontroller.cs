@@ -11,7 +11,7 @@ public class UIController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.B))
+        if (Input.GetKeyDown(KeyCode.E))
         {
             craftingPanel.SetActive(!craftingPanel.activeSelf);
         }

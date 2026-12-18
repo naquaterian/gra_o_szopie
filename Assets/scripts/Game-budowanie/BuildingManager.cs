@@ -25,6 +25,7 @@ public class BuildingManager : MonoBehaviour
     private BuildingSystem _system;
     private readonly Dictionary<PlacedBuilding, GameObject> _spawned = new Dictionary<PlacedBuilding, GameObject>();
 
+    bool building_on;
     public BuildingSystem System => _system;
 
     private void Awake()
@@ -43,21 +44,35 @@ public class BuildingManager : MonoBehaviour
 
     private void Update()
     {
-        for (int i = 0; i < Mathf.Min(9, availableBuildings.Count); i++)
+        if(Input.GetKeyDown(KeyCode.B))
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) selectedIndex = i;
-            Debug.Log(selectedIndex);
+            switch(building_on)
+            {
+                case true:
+                    building_on = false;
+                    break;
+                case false:
+                    building_on = true;
+                    break;
+            }
         }
+        if (building_on)
+        {
+            for (int i = 0; i < Mathf.Min(9, availableBuildings.Count); i++)
+            {
+                if (Input.GetKeyDown(KeyCode.Alpha1 + i)) selectedIndex = i;
+            }
 
-        if (Input.GetMouseButtonDown(0))
-        {
-            Vector2Int cell = MouseToCell();
-            TryBuildSelectedAt(cell.x, cell.y);
-        }
-        else if (Input.GetMouseButtonDown(1))
-        {
-            Vector2Int cell = MouseToCell();
-            _system.Demolish(cell.x, cell.y);
+            if (Input.GetMouseButtonDown(0))
+            {
+                Vector2Int cell = MouseToCell();
+                TryBuildSelectedAt(cell.x, cell.y);
+            }
+            else if (Input.GetMouseButtonDown(1))
+            {
+                Vector2Int cell = MouseToCell();
+                _system.Demolish(cell.x, cell.y);
+            }
         }
     }
 
@@ -102,8 +117,8 @@ public class BuildingManager : MonoBehaviour
     private Vector3 BuildingCenterWorld(PlacedBuilding placed)
     {
         Vector2Int size = placed.Data.Size;
-        float x = gridOrigin.x + (placed.Origin.x + size.x * 0.5f) * cellSize;
-        float y = gridOrigin.y + (placed.Origin.y + size.y * 0.5f) * cellSize;
+        float x = gridOrigin.x + (placed.Origin.x + size.x) * cellSize;
+        float y = gridOrigin.y + (placed.Origin.y + size.y) * cellSize;
         return new Vector3(x, y, 0f);
     }
 
@@ -112,7 +127,8 @@ public class BuildingManager : MonoBehaviour
     {
         Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         int x = Mathf.FloorToInt((world.x - gridOrigin.x) / cellSize);
-        int y = Mathf.FloorToInt((world.y - gridOrigin.y) / cellSize);
+        int y = Mathf.FloorToInt((world.y + Mathf.Abs(world.z) * Mathf.Tan((53 * Mathf.PI)/180) - gridOrigin.y) / cellSize) +1;
+        Debug.Log(x + " " + y);
         return new Vector2Int(x, y);
     }
 

@@ -52,6 +52,7 @@ public class BuildingGrid
                 _cells.Remove(new Vector2Int(building.Origin.x + x, building.Origin.y + y));
     }
 
+    //chyba sprawdza czy w danych koordynatach znajduje siê dany building
     public bool TryGetAt(int x, int y, out PlacedBuilding building)
     {
         return _cells.TryGetValue(new Vector2Int(x, y), out building);
